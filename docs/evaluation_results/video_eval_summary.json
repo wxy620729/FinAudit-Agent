@@ -1,0 +1,30 @@
+{
+  "total_videos": 25,
+  "successful_videos": 25,
+  "processing_success_rate": 1.0,
+  "strict_video_accuracy": 1.0,
+  "average_processing_seconds": 0.556348060000455,
+  "normal_video_count": 5,
+  "normal_false_alarm_count": 0,
+  "normal_false_alarm_rate": 0.0,
+  "risk_type_stats": {
+    "face_absent": {
+      "expected": 10,
+      "hit": 10,
+      "false_positive": 0,
+      "recall": 1.0
+    },
+    "multiple_faces": {
+      "expected": 10,
+      "hit": 10,
+      "false_positive": 0,
+      "recall": 1.0
+    },
+    "face_blurry": {
+      "expected": 10,
+      "hit": 10,
+      "false_positive": 0,
+      "recall": 1.0
+    }
+  }
+}

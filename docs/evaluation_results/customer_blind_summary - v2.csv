@@ -1,0 +1,13 @@
+﻿指标,数值
+样本总数,300
+TP,142
+FP,2
+TN,118
+FN,38
+Accuracy,0.8667
+Precision,0.9861
+Recall,0.7889
+F1,0.8765
+Specificity,0.9833
+False Positive Rate,0.0167
+异常类型匹配率,0.7778

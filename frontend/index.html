@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>证券业务办理智能审核平台</title>
+  <link rel="stylesheet" href="/ui/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="brand">FinAudit Agent</div>
+        <h1>证券业务办理智能审核平台</h1>
+        <p>客户资料审核 · 视频过程审核 · 风险证据 · 统一审核报告</p>
+      </div>
+      <div id="apiStatus" class="status-badge">后端检测中</div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <div class="panel-title">
+          <span class="step">01</span>
+          <div>
+            <h2>客户资料</h2>
+            <p>填写本次业务办理客户的基础信息。</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            <span>职业</span>
+            <input id="occupation" value="教师" placeholder="例如：教师" />
+          </label>
+
+          <label>
+            <span>单位</span>
+            <input id="company" value="示例餐饮有限公司" placeholder="请输入单位名称" />
+          </label>
+
+          <label class="full">
+            <span>地址</span>
+            <input id="address" value="示例市示例区示例路1号" placeholder="请输入联系地址" />
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">
+          <span class="step">02</span>
+          <div>
+            <h2>业务办理视频</h2>
+            <p>上传 MP4/AVI/MOV 等视频，系统将执行 CPU 视频审核。</p>
+          </div>
+        </div>
+
+        <label class="upload-box" for="videoFile">
+          <input id="videoFile" type="file" accept="video/*" />
+          <div class="upload-icon">↑</div>
+          <div>
+            <strong id="fileName">选择业务办理视频</strong>
+            <p>建议先使用当前 test.mp4 进行演示</p>
+          </div>
+        </label>
+
+        <button id="auditButton" class="primary-button">
+          开始智能审核
+        </button>
+
+        <div id="progressBox" class="progress-box hidden">
+          <div class="spinner"></div>
+          <div>
+            <strong id="progressTitle">正在审核</strong>
+            <p id="progressText">正在上传视频...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="resultSection" class="panel hidden">
+        <div class="panel-title">
+          <span class="step">03</span>
+          <div>
+            <h2>审核结果</h2>
+            <p>综合客户资料风险与视频异常证据。</p>
+          </div>
+        </div>
+
+        <div class="result-hero">
+          <div>
+            <span class="muted">审核结论</span>
+            <div id="decisionText" class="decision-text">-</div>
+          </div>
+          <div>
+            <span class="muted">综合风险</span>
+            <div id="riskBadge" class="risk-badge">-</div>
+          </div>
+          <div>
+            <span class="muted">报告编号</span>
+            <div id="reportId" class="report-id">-</div>
+          </div>
+        </div>
+
+        <div class="result-grid">
+          <div class="result-card">
+            <h3>客户资料风险</h3>
+            <div id="customerFindings"></div>
+          </div>
+
+          <div class="result-card">
+            <h3>视频异常</h3>
+            <div id="videoFindings"></div>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <h3>异常证据截图</h3>
+          <div id="evidenceGallery" class="evidence-gallery"></div>
+        </div>
+
+        <div class="result-card">
+          <h3>待进一步核验事项</h3>
+          <ul id="pendingReasons" class="plain-list"></ul>
+        </div>
+
+        <div class="result-card">
+          <h3>系统建议</h3>
+          <ul id="recommendations" class="plain-list"></ul>
+        </div>
+
+        <div class="footer-actions">
+          <a
+            id="downloadPdfButton"
+            class="secondary-link hidden"
+            href="#"
+          >
+            下载 PDF 审核报告
+          </a>
+
+          <button id="copyReportButton" class="secondary-button">
+            复制报告摘要
+          </button>
+
+          <a id="openDocsButton" class="secondary-link" href="/docs" target="_blank">
+            打开 Swagger
+          </a>
+        </div>
+      </section>
+
+      <section id="errorBox" class="error-box hidden"></section>
+    </main>
+  </div>
+
+  <script src="/ui/app.js"></script>
+</body>
+</html>
