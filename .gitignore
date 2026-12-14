@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# 项目数据及运行结果
+data/
+outputs/
+uploads/
+
+# 密钥及配置文件
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 本地数据库
+*.db
+*.sqlite
+*.sqlite3
